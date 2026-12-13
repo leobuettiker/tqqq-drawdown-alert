@@ -58,7 +58,7 @@ function summary_openai_response(array $summaryConfig, string $prompt): string
         throw new RuntimeException('cURL is required for the OpenAI API request.');
     }
 
-    $model = trim((string)($summaryConfig['openai_model'] ?? 'gpt-5'));
+    $model = trim((string)($summaryConfig['openai_model'] ?? 'gpt-6.2-sol'));
     $endpoint = 'https://api.openai.com/v1/responses';
 
     $payload = [
@@ -73,9 +73,7 @@ function summary_openai_response(array $summaryConfig, string $prompt): string
         'input' => $prompt,
     ];
 
-    if (strpos($model, 'gpt-5') === 0) {
-        $payload['reasoning'] = ['effort' => (string)($summaryConfig['reasoning_effort'] ?? 'low')];
-    }
+    $payload['reasoning'] = ['effort' => (string)($summaryConfig['reasoning_effort'] ?? 'low')];
 
     $ch = curl_init($endpoint);
     curl_setopt_array($ch, [
@@ -87,7 +85,7 @@ function summary_openai_response(array $summaryConfig, string $prompt): string
         ],
         CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
         CURLOPT_CONNECTTIMEOUT => 15,
-        CURLOPT_TIMEOUT => (int)($summaryConfig['openai_timeout_seconds'] ?? 90),
+        CURLOPT_TIMEOUT => (int)($summaryConfig['openai_timeout_seconds'] ?? 180),
     ]);
 
     $raw = curl_exec($ch);
