@@ -42,8 +42,8 @@ return [
         'enabled' => true,
         'minimum_interval_days' => 7,
         'openai_api_key' => 'CHANGE_ME_OPENAI_API_KEY',
-        'openai_model' => 'gpt-5',
+        'openai_model' => 'gpt-6.2-sol',
         'reasoning_effort' => 'low',
-        'openai_timeout_seconds' => 90,
+        'openai_timeout_seconds' => 180,
     ],
 ];
